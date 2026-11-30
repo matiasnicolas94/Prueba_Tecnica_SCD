@@ -73,7 +73,7 @@ db.json
 
 Para ejecutar el proyecto se necesita:
 
-- Node.js 22 o superior.
+- Node.js 22.12 o superior.
 - npm.
 - Angular CLI 21.
 
@@ -82,8 +82,8 @@ Para ejecutar el proyecto se necesita:
 Clonar el repositorio y acceder a la carpeta del proyecto:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
-cd prueba-tecnica-scd
+git clone https://github.com/matiasnicolas94/Prueba_Tecnica_SCD.git
+cd Prueba_Tecnica_SCD
 ```
 
 Instalar las dependencias:
