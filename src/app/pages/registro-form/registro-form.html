@@ -1,0 +1,184 @@
+<div class="container py-5">
+
+  <!-- Encabezado -->
+  <div class="mb-4">
+    <h1>{{ esEdicion() ? 'Editar registro' : 'Nuevo registro' }}</h1>
+
+    <p class="text-muted">
+      {{ esEdicion()
+        ? 'Modifica los campos del registro seleccionado.'
+        : 'Completa los campos para agregar un registro al sistema.'
+      }}
+    </p>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+
+      <!-- Estado de carga -->
+      @if (cargando()) {
+        <div class="alert alert-info">
+          Cargando información del registro...
+        </div>
+      }
+
+      <!-- Mensaje de error -->
+      @if (mensajeError()) {
+        <div class="alert alert-danger">
+          {{ mensajeError() }}
+        </div>
+      }
+
+      <!-- Formulario -->
+      @if (!cargando() && !mensajeError()) {
+
+        <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+          <!-- Fecha -->
+          <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha</label>
+
+            <input
+              id="fecha"
+              type="date"
+              class="form-control"
+              formControlName="fecha"
+            />
+
+            @if (
+              formulario.controls.fecha.touched &&
+              formulario.controls.fecha.invalid
+            ) {
+              <div class="text-danger small mt-1">
+                La fecha es obligatoria.
+              </div>
+            }
+          </div>
+
+          <!-- Texto -->
+          <div class="mb-3">
+            <label for="texto" class="form-label">Texto</label>
+
+            <input
+              id="texto"
+              type="text"
+              class="form-control"
+              formControlName="texto"
+              maxlength="200"
+              placeholder="Ingrese un texto"
+            />
+
+            <div class="form-text">
+              {{ formulario.controls.texto.value.length }}/200 caracteres
+            </div>
+
+            @if (
+              formulario.controls.texto.touched &&
+              formulario.controls.texto.invalid
+            ) {
+              <div class="text-danger small mt-1">
+
+                @if (formulario.controls.texto.hasError('required')) {
+                  El texto es obligatorio.
+                }
+                @else {
+                  El texto no puede superar los 200 caracteres.
+                }
+
+              </div>
+            }
+          </div>
+
+          <!-- Entero y decimal -->
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label for="entero" class="form-label">Entero</label>
+
+              <input
+                id="entero"
+                type="number"
+                step="1"
+                class="form-control"
+                formControlName="entero"
+              />
+
+              @if (
+                formulario.controls.entero.touched &&
+                formulario.controls.entero.invalid
+              ) {
+                <div class="text-danger small mt-1">
+                  Debes ingresar un número entero válido.
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="decimal" class="form-label">Decimal</label>
+
+              <input
+                id="decimal"
+                type="number"
+                step="any"
+                class="form-control"
+                formControlName="decimal"
+              />
+
+              @if (
+                formulario.controls.decimal.touched &&
+                formulario.controls.decimal.invalid
+              ) {
+                <div class="text-danger small mt-1">
+                  Debes ingresar un número decimal válido.
+                </div>
+              }
+            </div>
+
+          </div>
+
+          <!-- Booleano -->
+          <div class="mb-4">
+            <label for="booleano" class="form-label">Booleano</label>
+
+            <select
+              id="booleano"
+              class="form-select"
+              formControlName="booleano"
+            >
+              <option [ngValue]="true">Sí</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex gap-2">
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="formulario.invalid || guardando()"
+            >
+              {{
+                guardando()
+                  ? 'Guardando...'
+                  : (esEdicion() ? 'Actualizar registro' : 'Guardar registro')
+              }}
+            </button>
+
+            <a
+              routerLink="/registros"
+              class="btn btn-outline-secondary"
+            >
+              Cancelar
+            </a>
+
+          </div>
+
+        </form>
+
+      }
+
+    </div>
+  </div>
+
+</div>

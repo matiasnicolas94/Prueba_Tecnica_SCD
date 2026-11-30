@@ -1,0 +1,125 @@
+<div class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="mb-1">Gestión de registros</h1>
+      <p class="text-muted mb-0">
+        Administración de registros del sistema
+      </p>
+    </div>
+
+    <a routerLink="/registros/nuevo" class="btn btn-primary">
+      + Nuevo registro
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+
+    <div class="card-header bg-white py-3">
+      <h5 class="mb-0">Listado de registros</h5>
+    </div>
+
+    <div class="card-body">
+
+      @if (cargando()) {
+        <div class="alert alert-info mb-0">
+          Cargando registros...
+        </div>
+      }
+
+      @else if (mensajeError()) {
+        <div class="alert alert-danger mb-0">
+          {{ mensajeError() }}
+        </div>
+      }
+
+      @else {
+        <div class="d-flex justify-content-between mb-3">
+          <span class="text-muted">
+            Total: {{ registros().length }}
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Texto</th>
+                <th>Entero</th>
+                <th>Decimal</th>
+                <th>Booleano</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (registro of registros(); track registro.id) {
+                <tr>
+                  <td>{{ registro.id }}</td>
+
+                  <td>{{ formatearFecha(registro.fecha) }}</td>
+
+                  <td>{{ registro.texto }}</td>
+
+                  <td>{{ registro.entero }}</td>
+
+                  <td>{{ registro.decimal }}</td>
+
+                  <td>
+                    <span
+                      class="badge"
+                      [class.text-bg-success]="registro.booleano"
+                      [class.text-bg-secondary]="!registro.booleano"
+                    >
+                      {{ registro.booleano ? 'Sí' : 'No' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <div class="d-flex gap-2">
+
+                      <a
+                        [routerLink]="['/registros', registro.id]"
+                        class="btn btn-sm btn-outline-info"
+                      >
+                        Ver
+                      </a>
+
+                      <a
+                        [routerLink]="['/registros', registro.id, 'editar']"
+                        class="btn btn-sm btn-outline-primary"
+                      >
+                        Editar
+                      </a>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="eliminarRegistro(registro)"
+                      >             
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+
+              @empty {
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-4">
+                    No existen registros disponibles.
+                  </td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+        </div>
+      }
+
+    </div>
+  </div>
+
+</div>

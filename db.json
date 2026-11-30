@@ -1,0 +1,44 @@
+{
+  "registros": [
+    {
+      "fecha": "2026-11-30",
+      "texto": "Primer registro de prueba editado",
+      "entero": 321,
+      "decimal": 15.75,
+      "booleano": false,
+      "id": 1
+    },
+    {
+      "id": 2,
+      "fecha": "2026-11-29",
+      "texto": "Segundo registro de prueba",
+      "entero": 321,
+      "decimal": 25.5,
+      "booleano": false
+    },
+    {
+      "fecha": "1994-11-30",
+      "texto": "Matias Gonzalez Salgado",
+      "entero": 3213,
+      "decimal": 16.3,
+      "booleano": false,
+      "id": 4
+    },
+    {
+      "fecha": "1993-01-30",
+      "texto": "Vanessa Arellano munoz",
+      "entero": 31,
+      "decimal": 323.3,
+      "booleano": true,
+      "id": 5
+    },
+    {
+      "fecha": "2026-11-20",
+      "texto": "asdasda",
+      "entero": 231,
+      "decimal": 12312.3,
+      "booleano": true,
+      "id": 6
+    }
+  ]
+}
